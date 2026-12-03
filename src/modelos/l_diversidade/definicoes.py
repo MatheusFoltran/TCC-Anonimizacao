@@ -1,5 +1,6 @@
-# Blocos multi-atributo: pra avaliar UM sensível, o OUTRO entra no QI
-# (bloco de EVOLUCAO = QI+CLASSI_FIN e vice-versa) — partições diferentes.
+# Os blocos são multi-atributo. Para avaliar um atributo sensível, o outro
+# entra junto no QI, ou seja, o bloco de EVOLUCAO é QI+CLASSI_FIN e vice-versa,
+# o que gera partições diferentes.
 import sys
 from pathlib import Path
 import numpy as np
@@ -15,13 +16,14 @@ from src.utils.comum import (
     validar_colunas,
 )
 
-# Reexportado para avaliacao.py/comparativo.py (não usado diretamente aqui).
+# Reexportado para avaliacao.py e comparativo.py. Não é usado neste arquivo.
 __all__ = ["SENSIVEL_COLUNAS"]
 
 L_VALUES = [2, 3, 4, 5]
 RESULTADOS_DIR = base_dir / "resultados"
 
-# Saída única (blocos + resumo); atributo/método viram coluna/chave, não arquivos separados.
+# Uma única saída (blocos + resumo). Atributo e método viram coluna/chave em
+# vez de arquivos separados.
 BLOCOS_PATH = RESULTADOS_DIR / "blocos_l_diversidade.csv"
 RESUMO_PATH = RESULTADOS_DIR / "resumo_l_diversidade.json"
 REGISTROS_COMPARATIVO_PATH = RESULTADOS_DIR / "registros_l_diversidade_comparativo.csv"
@@ -29,8 +31,9 @@ RESUMO_COMPARATIVO_PATH = RESULTADOS_DIR / "resumo_l_diversidade_comparativo.jso
 
 
 def calcular_estatisticas_bloco(df: pd.DataFrame, sensivel_alvo: str) -> pd.DataFrame:
-    # Uma linha por bloco: tamanho, distintos, entropia (log natural) e
-    # l_efetivo (=exp(entropia)). Exclui registros com sensivel_alvo nulo.
+    # Uma linha por bloco com tamanho, distintos, entropia (log natural) e
+    # l_efetivo, que é exp(entropia). Registros com sensivel_alvo nulo ficam de
+    # fora.
     validar_colunas(df, sensivel_alvo)
     df = normalizar(df.copy())
     df = df[df[sensivel_alvo].notna()].copy()
@@ -42,7 +45,8 @@ def calcular_estatisticas_bloco(df: pd.DataFrame, sensivel_alvo: str) -> pd.Data
         distintos="nunique",
     )
 
-    # Entropia do bloco: -sum(p * ln p) sobre a proporção de cada valor.
+    # Entropia do bloco, calculada como -sum(p * ln p) sobre a proporção de
+    # cada valor.
     contagens = df.groupby(["chave_bloco", sensivel_alvo]).size()
     p = contagens / contagens.groupby(level="chave_bloco").transform("sum")
     stats["entropia"] = (-(p * np.log(p))).groupby(level="chave_bloco").sum()
@@ -51,8 +55,9 @@ def calcular_estatisticas_bloco(df: pd.DataFrame, sensivel_alvo: str) -> pd.Data
 
 
 def estatisticas_por_registro(df: pd.DataFrame, sensivel_alvo: str) -> tuple[pd.Series, pd.Series]:
-    # mask_valido pra não herdar a estatística do bloco quando o próprio
-    # sensivel_alvo é nulo (a chave do bloco não depende dele).
+    # Usa mask_valido para que o registro não herde a estatística do bloco
+    # quando o próprio sensivel_alvo é nulo (a chave do bloco não depende
+    # dele).
     df_norm = normalizar(df.copy())
     chave = montar_chave_bloco(df_norm, sensivel_alvo)
     mask_valido = df_norm[sensivel_alvo].notna()

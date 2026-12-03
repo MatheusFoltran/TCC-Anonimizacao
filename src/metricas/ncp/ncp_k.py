@@ -1,7 +1,7 @@
-# NCP_k: custo fixo por registro (ncp_comum.py) + NCP_MAXIMO como
-# penalidade de supressão simulada (bloco < k). Compara "antes" (sem
-# generalização) x "depois" (mesma generalização de k_anonimato.py),
-# mesmo padrão do DM_k.
+# NCP_k. Usa o custo fixo por registro de ncp_comum.py e aplica NCP_MAXIMO como
+# penalidade de supressão simulada nos blocos < k. Compara "antes" (sem
+# generalização) com "depois" (a mesma generalização de k_anonimato.py),
+# seguindo o padrão do DM_k.
 from pathlib import Path
 import sys
 

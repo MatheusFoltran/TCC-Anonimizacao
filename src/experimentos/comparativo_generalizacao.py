@@ -1,5 +1,6 @@
-# Funil "mesma pessoa" ANTES x DEPOIS da generalização/supressão (mesma
-# de k_anonimato.py) — mede a redução na fragmentação dos grupos QI.
+# Compara o funil "mesma pessoa" antes e depois da generalização/supressão (a
+# mesma usada em k_anonimato.py), para medir o quanto diminui a fragmentação
+# dos grupos QI.
 from pathlib import Path
 import sys
 

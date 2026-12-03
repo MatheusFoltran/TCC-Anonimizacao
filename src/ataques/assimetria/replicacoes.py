@@ -1,6 +1,6 @@
-# Repete o sorteio de alvos para cada semente de SEMENTES_REPLICACAO e resume
-# a taxa de sucesso por patamar de RAZOES_RISCO e a razão de risco média
-# (média, desvio padrão, mínimo e máximo) por atributo sensível.
+# Repete o sorteio de alvos para cada semente de SEMENTES_REPLICACAO. Para cada
+# atributo sensível, resume a taxa de sucesso em cada patamar de RAZOES_RISCO e
+# a razão de risco média, com média, desvio padrão, mínimo e máximo.
 from pathlib import Path
 import sys
 import json
@@ -49,8 +49,8 @@ def linha_replicacao(semente: int, sensivel_col: str, resultado: pd.DataFrame) -
 
 
 def estatisticas(serie: pd.Series) -> dict:
-    # Desvio padrão amostral (ddof=1), já que as sementes são uma amostra das
-    # possíveis escolhas de alvos.
+    # Desvio padrão amostral (ddof=1), porque as sementes são só uma amostra
+    # das escolhas de alvos possíveis.
     return {
         "media": round(float(serie.mean()), 2),
         "desvio_padrao": round(float(serie.std(ddof=1)), 2),

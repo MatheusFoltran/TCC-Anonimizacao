@@ -1,7 +1,8 @@
-# Datas de sintoma/notificação muito próximas num grupo QI -> provável
-# duplicata da mesma pessoa; se o grupo é homogêneo no sensível, o valor
-# vaza com alta confiança. Inconsistência de óbito (sempre EVOLUCAO): ver
-# "criterios" em montar_resumo_inconsistencia.
+# Quando as datas de sintoma e de notificação de um grupo QI são muito
+# próximas, é provável que os registros sejam da mesma pessoa. Se além disso o
+# grupo é homogêneo no atributo sensível, o valor vaza com alta confiança. A
+# inconsistência de óbito usa sempre EVOLUCAO (ver "criterios" em
+# montar_resumo_inconsistencia).
 import sys
 from pathlib import Path
 import json
@@ -44,8 +45,8 @@ def _checar_homogeneidade_sensivel(df: pd.DataFrame, sensivel_col: str) -> pd.Da
 
 
 def executar_ataque_confianca(df: pd.DataFrame, sensivel_col: str) -> pd.DataFrame:
-    # Vulnerável se confianca_mesma_pessoa == "alta" E o atributo sensível
-    # é homogêneo no grupo.
+    # O registro é vulnerável se confianca_mesma_pessoa for "alta" e o atributo
+    # sensível for homogêneo no grupo.
     if "confianca_mesma_pessoa" not in df.columns:
         raise ValueError(
             "Coluna 'confianca_mesma_pessoa' ausente. "
@@ -63,7 +64,8 @@ def executar_ataque_confianca(df: pd.DataFrame, sensivel_col: str) -> pd.DataFra
 
 
 def executar_ataque_inconsistencia(df: pd.DataFrame) -> pd.DataFrame:
-    # Registros com inconsistência de óbito (ver cabeçalho do módulo).
+    # Registros com inconsistência de óbito (ver o comentário no início do
+    # arquivo).
     if "inconsistente_obito" not in df.columns:
         raise ValueError(
             "Coluna 'inconsistente_obito' ausente. "
@@ -127,13 +129,13 @@ def montar_resumo_inconsistencia(df_inconsistencia: pd.DataFrame) -> dict:
         "descricao": (
             "Registros com inconsistencia de obito: o proprio registro ter sintomas "
             "iniciados depois da data do primeiro obito do seu grupo (sintomas_apos_obito, "
-            "por registro — nao pode ser a pessoa que faleceu), ou o grupo ter causas de "
+            "por registro, pois nao pode ser a pessoa que faleceu), ou o grupo ter causas de "
             "obito conflitantes (conflito_obito_grupo, por grupo). Sempre calculado sobre "
             "EVOLUCAO, independente do atributo sensivel avaliado."
         ),
         "criterios": {
-            "sintomas_apos_obito": "DT_SIN_PRI do registro > min(DT_EVOLUCA onde EVOLUCAO in {2,3} no grupo) — por registro",
-            "conflito_obito_grupo": "any(EVOLUCAO==2) AND any(EVOLUCAO==3) no mesmo grupo — por grupo, propagado a todos os registros do grupo",
+            "sintomas_apos_obito": "DT_SIN_PRI do registro > min(DT_EVOLUCA onde EVOLUCAO in {2,3} no grupo), por registro",
+            "conflito_obito_grupo": "any(EVOLUCAO==2) AND any(EVOLUCAO==3) no mesmo grupo, por grupo e propagado a todos os registros do grupo",
             "flag_final": "inconsistente_obito = sintomas_apos_obito OR conflito_obito_grupo",
         },
         "registros_vulneraveis": n,

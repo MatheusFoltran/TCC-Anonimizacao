@@ -1,5 +1,5 @@
-# Funil "mesma pessoa" sobre a base bruta filtrada, SEM anonimização —
-# contraparte "antes" usada por comparativo_generalizacao.py.
+# Roda o funil "mesma pessoa" na base bruta filtrada, sem anonimização. É o
+# lado "antes" usado por comparativo_generalizacao.py.
 import sys
 from pathlib import Path
 
@@ -67,8 +67,8 @@ def main() -> None:
         .astype("int64")
         .to_dict()
     )
-    # inconsistente_obito varia por registro (sintomas_apos_obito); o grupo conta
-    # como inconsistente se tiver ao menos um registro marcado.
+    # inconsistente_obito é marcado por registro (sintomas_apos_obito). O grupo
+    # conta como inconsistente se tiver pelo menos um registro marcado.
     inconsistencia_resumo = df.groupby("grupo_id")["inconsistente_obito"].any()
     distribuicao_score = distribuicao_scores(candidatos)
 

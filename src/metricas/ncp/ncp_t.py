@@ -1,7 +1,7 @@
-# NCP_t: custo fixo por registro (ncp_comum.py) + NCP_MAXIMO como
-# penalidade de supressão simulada, trocando o critério de conformidade
-# para emd_do_bloco <= t (t-proximidade). |D| = total AVALIADO por
-# atributo (exclui nulos), não a base inteira.
+# NCP_t. Usa o custo fixo por registro de ncp_comum.py e NCP_MAXIMO como
+# penalidade de supressão simulada, mas o critério de conformidade passa a ser
+# emd_do_bloco <= t (t-proximidade). Aqui |D| é o total avaliado em cada
+# atributo (sem nulos), e não a base inteira.
 from pathlib import Path
 import sys
 

@@ -1,5 +1,5 @@
 {
-  "descricao": "Para cada nivel de protecao k (k_max_satisfeito = maior k que o grupo satisfaz), mostra quantos registros e grupos sao vulneraveis ao ataque de homogeneidade (atributo sensivel identico em todos os registros do grupo). k_max=1 representa grupos de tamanho 1 — trivialmente identificaveis sem ataque. Grupos com k_max alto ainda homogeneos provam que k-anonimato nao elimina o risco.",
+  "descricao": "Para cada nivel de protecao k (k_max_satisfeito = maior k que o grupo satisfaz), mostra quantos registros e grupos sao vulneraveis ao ataque de homogeneidade (atributo sensivel identico em todos os registros do grupo). k_max=1 representa grupos de tamanho 1, que ja sao identificaveis sem ataque. Grupos com k_max alto ainda homogeneos provam que k-anonimato nao elimina o risco.",
   "por_atributo_sensivel": [
     {
       "atributo_sensivel": "EVOLUCAO",

@@ -1,5 +1,5 @@
-# Script único (fora do pipeline): consulta a API do IBGE para gerar o
-# dicionário município -> regional de saúde usado em regionais_pr.py.
+# Script avulso, fora do pipeline. Consulta a API do IBGE para gerar o
+# dicionário de município para regional de saúde usado em regionais_pr.py.
 import csv
 import json
 import urllib.request
@@ -41,7 +41,7 @@ def unaccent(s):
 missing = [k for k in ibge_completos if k not in m]
 
 with open(out_path, 'w', encoding='utf-8') as f:
-    f.write('# Mapeamento: Código IBGE (6 dígitos) -> Regional de Saúde (PR)\n\n')
+    f.write('# Mapeamento do código IBGE (6 dígitos) para a Regional de Saúde (PR)\n\n')
     f.write('IBGE_TO_REGIONAL_PR = {\n')
     for k in sorted(m.keys()):
         val = m[k]

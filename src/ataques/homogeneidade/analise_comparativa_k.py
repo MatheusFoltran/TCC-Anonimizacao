@@ -1,5 +1,6 @@
-# k_max_satisfeito por registro x homogeneidade: grupos grandes ainda
-# homogêneos refutam a suficiência do k-anonimato sozinho.
+# Cruza o k_max_satisfeito de cada registro com a homogeneidade do grupo. Se
+# grupos grandes continuam homogêneos, o k-anonimato sozinho não basta para
+# proteger o atributo sensível.
 import sys
 from pathlib import Path
 import json
@@ -116,7 +117,7 @@ def main() -> None:
         tabela.insert(0, "atributo_sensivel", sensivel_col)
         tabelas.append(tabela)
 
-        print(f"Analise comparativa [{sensivel_col}] — vulnerabilidade por k_max_satisfeito:")
+        print(f"Analise comparativa [{sensivel_col}], vulnerabilidade por k_max_satisfeito:")
         print()
         print(tabela.drop(columns="atributo_sensivel").to_string(index=False))
         print()
@@ -130,7 +131,7 @@ def main() -> None:
             "Para cada nivel de protecao k (k_max_satisfeito = maior k que o grupo satisfaz), "
             "mostra quantos registros e grupos sao vulneraveis ao ataque de homogeneidade "
             "(atributo sensivel identico em todos os registros do grupo). "
-            "k_max=1 representa grupos de tamanho 1 — trivialmente identificaveis sem ataque. "
+            "k_max=1 representa grupos de tamanho 1, que ja sao identificaveis sem ataque. "
             "Grupos com k_max alto ainda homogeneos provam que k-anonimato nao elimina o risco."
         ),
         "por_atributo_sensivel": resumo_por_atributo,

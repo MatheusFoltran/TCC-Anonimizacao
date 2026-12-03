@@ -1,6 +1,7 @@
-# DM_k (dm_k.py) generalizado: conformidade olha o bloco QI+outro-sensivel
-# (Def. 4.6), mas a penalidade usa o tamanho do bloco QI puro. |D| = total
-# AVALIADO por atributo (exclui nulos), nao a base inteira.
+# Versao do DM_k (dm_k.py) para l-diversidade. A conformidade e avaliada no
+# bloco QI + outro sensivel (Def. 4.6), mas a penalidade usa o tamanho do bloco
+# QI puro. Aqui |D| e o total avaliado em cada atributo (sem nulos), e nao a
+# base inteira.
 from pathlib import Path
 import sys
 import math

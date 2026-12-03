@@ -1,5 +1,6 @@
-# Primeira etapa do pipeline de filtragem: filtra o CSV bruto (nacional) por
-# UF, gerando dados_filtro_pr.csv. Etapa seguinte: filtrar_dados_pr.py.
+# Primeira etapa da filtragem. Lê o CSV nacional e mantém só os registros da UF
+# escolhida, gerando dados_filtro_pr.csv, que depois é usado por
+# filtrar_dados_pr.py.
 import argparse
 from pathlib import Path
 

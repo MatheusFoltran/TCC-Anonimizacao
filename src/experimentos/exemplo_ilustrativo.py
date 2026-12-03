@@ -1,7 +1,8 @@
-# Seleciona um grupo real da base como exemplo ilustrativo, acompanhado ao
-# longo do Desenvolvimento. Sem amostragem aleatória: filtro+ordenação
-# determinística sobre candidatos.csv, id_grupo já vem estável de
-# montar_candidatos() — o grupo escolhido é sempre o mesmo entre execuções.
+# Escolhe um grupo real da base para servir de exemplo ao longo do
+# Desenvolvimento. Não há sorteio. O grupo sai de um filtro com ordenação
+# determinística sobre candidatos.csv, e o id_grupo já vem estável de
+# montar_candidatos(), então o grupo escolhido é sempre o mesmo entre
+# execuções.
 import argparse
 import sys
 from pathlib import Path
@@ -50,7 +51,8 @@ def carregar_candidatos_enriquecido() -> pd.DataFrame:
 
 
 def carregar_lookup_razao_risco() -> dict:
-    # (atributo_sensivel, chave_bloco, valor_sensivel) -> razao_risco (saída do ataque de assimetria).
+    # Mapeia (atributo_sensivel, chave_bloco, valor_sensivel) para a
+    # razao_risco calculada no ataque de assimetria.
     base = carregar_csv(ASSIMETRIA_PATH)
     return {
         (row.atributo_sensivel, row.chave_bloco, row.valor_sensivel): float(row.razao_risco)
@@ -59,10 +61,10 @@ def carregar_lookup_razao_risco() -> dict:
 
 
 def analisar_grupo(grupo: pd.DataFrame, lookup_risco: dict) -> dict:
-    # Atributo homogêneo no grupo -> bloco l-diverso DO MESMO também é
-    # único (nunca discordam). O bloco do CONTRÁRIO, condicionado a esse
-    # valor constante, coincide com o próprio grupo -- calculado direto,
-    # sem lookup.
+    # Se um atributo é homogêneo no grupo, o bloco l-diverso desse mesmo
+    # atributo também tem um valor só, então os dois nunca discordam. Já o
+    # bloco do outro atributo, condicionado a esse valor constante, é igual ao
+    # próprio grupo e por isso é calculado direto, sem consultar o lookup.
     stats = {}
     for atributo in SENSIVEL_COLUNAS:
         sufixo = atributo.lower()
@@ -108,9 +110,10 @@ def listar_candidatos(df: pd.DataFrame) -> pd.DataFrame:
             registro[f"minoria_bloco_{sufixo}"] = stats[atributo]["minoria"]
             registro[f"razao_risco_{sufixo}"] = stats[atributo]["razao_risco_max"]
 
-        # Melhor exemplo: um atributo homogêneo (falha clássica de homogeneidade)
-        # e o OUTRO heterogêneo, mas não muito enviesado e ainda com risco
-        # elevado de assimetria (a lacuna que a l-diversidade sozinha não fecha).
+        # O melhor exemplo tem um atributo homogêneo, que mostra a falha
+        # clássica de homogeneidade, e o outro heterogêneo, sem estar muito
+        # enviesado mas ainda com risco de assimetria elevado. Esse é o caso
+        # que a l-diversidade sozinha não resolve.
         pontuacao = 0
         for homogeneo_alvo, diverso_alvo in (SENSIVEL_COLUNAS, SENSIVEL_COLUNAS[::-1]):
             h = stats[homogeneo_alvo]

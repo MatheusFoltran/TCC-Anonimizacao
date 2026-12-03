@@ -1,5 +1,5 @@
-# Gera as figuras da seção de Desenvolvimento do relatório TCC, salvas em
-# docs/figuras/. Uma função por figura (ver comentários "# Fig N" abaixo).
+# Gera as figuras da seção de Desenvolvimento do TCC e salva em docs/figuras/.
+# Cada figura tem sua própria função, marcada com um comentário "# Fig N".
 import json
 from pathlib import Path
 
@@ -47,8 +47,8 @@ def _salvar(fig: plt.Figure, nome: str) -> None:
 
 
 def _formatar_milhar(valor: float, _posicao) -> str:
-    # Callback de eixo do matplotlib (FuncFormatter exige a assinatura
-    # (valor, posicao)): "12345" -> "12.345".
+    # Formatter de eixo do matplotlib, que exige a assinatura (valor, posicao).
+    # Transforma "12345" em "12.345".
     return f"{int(valor):,}".replace(",", ".")
 
 
@@ -74,7 +74,7 @@ def _rotulo_t(t: float) -> str:
     return "$t = " + f"{t:g}".replace(".", "{,}") + "$"
 
 
-# Fig 0: efeito da generalização sobre o agrupamento (antes/depois)
+# Fig 0. Efeito da generalização sobre o agrupamento, antes e depois
 
 def fig_efeito_generalizacao() -> None:
     with open(RESULTADOS_EXP / "resumo_comparativo_generalizacao.json", encoding="utf-8") as f:
@@ -114,7 +114,7 @@ def fig_efeito_generalizacao() -> None:
     plt.close(fig)
 
 
-# Fig 1: % de registros não conformes por k
+# Fig 1. Percentual de registros não conformes por k
 
 def fig_k_nao_conformes() -> None:
     with open(RESULTADOS_K / "resumo.json", encoding="utf-8") as f:
@@ -149,7 +149,7 @@ def fig_k_nao_conformes() -> None:
     plt.close(fig)
 
 
-# Fig 2: taxa de homogeneidade por k_max_satisfeito (EVOLUCAO x CLASSI_FIN)
+# Fig 2. Taxa de homogeneidade por k_max_satisfeito, EVOLUCAO e CLASSI_FIN
 
 def fig_homogeneidade_por_kmax() -> None:
     with open(RESULTADOS_HOM / "resumo_analise_comparativa_k.json", encoding="utf-8") as f:
@@ -191,7 +191,7 @@ def fig_homogeneidade_por_kmax() -> None:
     plt.close(fig)
 
 
-# Fig 3: distribuição de EVOLUCAO nas classes homogêneas
+# Fig 3. Distribuição de EVOLUCAO nas classes homogêneas
 
 def fig_evolucao_classes_homogeneas() -> None:
     with open(RESULTADOS_HOM / "resumo_base_homogeneidade.json", encoding="utf-8") as f:
@@ -239,7 +239,7 @@ def fig_evolucao_classes_homogeneas() -> None:
     plt.close(fig)
 
 
-# Fig 4: distribuição de CLASSI_FIN nas classes homogêneas
+# Fig 4. Distribuição de CLASSI_FIN nas classes homogêneas
 
 def fig_classifin_classes_homogeneas() -> None:
     with open(RESULTADOS_HOM / "resumo_base_homogeneidade.json", encoding="utf-8") as f:
@@ -255,9 +255,9 @@ def fig_classifin_classes_homogeneas() -> None:
         "5": "SRAG por\nCOVID-19 (5)",
     }
 
-    # Cores atribuídas por código (não por posição): "5" (COVID-19) é o
-    # diagnóstico dominante e recebe a cor de destaque (azul), assim como
-    # "Cura" recebe destaque na figura equivalente de EVOLUCAO.
+    # As cores são atribuídas pelo código e não pela posição. O "5" (COVID-19)
+    # é o diagnóstico dominante e fica com a cor de destaque (azul), assim como
+    # "Cura" na figura equivalente de EVOLUCAO.
     cores_por_codigo = {
         "1": "#D94F4F",
         "2": "#E07B39",
@@ -300,8 +300,8 @@ def fig_classifin_classes_homogeneas() -> None:
     plt.close(fig)
 
 
-# Fig 5 e 6: l-diversidade (distinta / entropia) -- % registros abaixo de l,
-# EVOLUCAO x CLASSI_FIN, por método
+# Fig 5 e 6. Percentual de registros abaixo de l na l-diversidade distinta e
+# por entropia, para EVOLUCAO e CLASSI_FIN
 
 def _fig_l_diversidade_metodo(metodo: str, nome_arquivo: str, ylim_extra: float = 1.15) -> None:
     with open(RESULTADOS_L / "resumo_l_diversidade.json", encoding="utf-8") as f:
@@ -351,8 +351,7 @@ def fig_l_diversidade_entropia() -> None:
     _fig_l_diversidade_metodo("entropia", "fig_l_diversidade_entropia", ylim_extra=1.08)
 
 
-# Fig 7: métrica combinada (AND por registro) -- breakdown empilhado por l,
-# método distinta
+# Fig 7. Métrica combinada (AND por registro), empilhada por l, método distinta
 
 def fig_l_diversidade_comparativo() -> None:
     with open(RESULTADOS_L / "resumo_l_diversidade_comparativo.json", encoding="utf-8") as f:
@@ -402,8 +401,8 @@ def fig_l_diversidade_comparativo() -> None:
     plt.close(fig)
 
 
-# Fig 8: razão de risco (mediana/média/p90) entre blocos l-diversos --
-# EVOLUCAO x CLASSI_FIN
+# Fig 8. Razão de risco (mediana, média e p90) entre blocos l-diversos,
+# EVOLUCAO e CLASSI_FIN
 
 def fig_assimetria_razao_risco() -> None:
     with open(RESULTADOS_ASSI / "resumo_base_assimetria.json", encoding="utf-8") as f:
@@ -447,8 +446,8 @@ def fig_assimetria_razao_risco() -> None:
     plt.close(fig)
 
 
-# Fig 9: % de registros com razao_risco acima do limiar de sucesso --
-# EVOLUCAO x CLASSI_FIN
+# Fig 9. Percentual de registros com razao_risco acima do limiar de sucesso,
+# EVOLUCAO e CLASSI_FIN
 
 def fig_assimetria_risco_elevado() -> None:
     with open(RESULTADOS_ASSI / "resumo_base_assimetria.json", encoding="utf-8") as f:
@@ -491,7 +490,8 @@ def fig_assimetria_risco_elevado() -> None:
     plt.close(fig)
 
 
-# Fig 10: % de registros que violam t-proximidade, por t -- EVOLUCAO x CLASSI_FIN
+# Fig 10. Percentual de registros que violam a t-proximidade por t, EVOLUCAO e
+# CLASSI_FIN
 
 def fig_t_proximidade_violacao() -> None:
     with open(RESULTADOS_T / "resumo_t_proximidade.json", encoding="utf-8") as f:
@@ -533,7 +533,7 @@ def fig_t_proximidade_violacao() -> None:
     plt.close(fig)
 
 
-# Fig 10b: EMD média por k_max_satisfeito (EVOLUCAO x CLASSI_FIN)
+# Fig 10b. EMD média por k_max_satisfeito, EVOLUCAO e CLASSI_FIN
 
 def fig_t_proximidade_por_kmax() -> None:
     with open(RESULTADOS_T / "resumo_analise_comparativa_k.json", encoding="utf-8") as f:
@@ -575,7 +575,7 @@ def fig_t_proximidade_por_kmax() -> None:
     plt.close(fig)
 
 
-# Fig 11: métrica combinada (AND por registro) -- breakdown empilhado por t
+# Fig 11. Métrica combinada (AND por registro), empilhada por t
 
 def fig_t_proximidade_comparativo() -> None:
     with open(RESULTADOS_T / "resumo_t_proximidade_comparativo.json", encoding="utf-8") as f:
@@ -624,7 +624,7 @@ def fig_t_proximidade_comparativo() -> None:
     plt.close(fig)
 
 
-# Fig 12: DM normalizado antes x depois da generalizacao, por k
+# Fig 12. DM normalizado antes e depois da generalização, por k
 
 def fig_dm_k() -> None:
     with open(RESULTADOS_DM / "resumo_dm_k.json", encoding="utf-8") as f:
@@ -657,8 +657,8 @@ def fig_dm_k() -> None:
     plt.close(fig)
 
 
-# Fig 13: comparativo DM normalizado entre k-anonimato, l-diversidade e
-# t-proximidade, nos pontos representativos discutidos no texto
+# Fig 13. Comparativo do DM normalizado entre k-anonimato, l-diversidade e
+# t-proximidade nos pontos discutidos no texto
 
 def fig_dm_comparativo() -> None:
     with open(RESULTADOS_DM / "resumo_dm_k.json", encoding="utf-8") as f:
@@ -702,7 +702,7 @@ def fig_dm_comparativo() -> None:
     plt.close(fig)
 
 
-# Fig 14: NCP normalizado antes x depois da generalizacao, por k
+# Fig 14. NCP normalizado antes e depois da generalização, por k
 
 def fig_ncp_k() -> None:
     with open(RESULTADOS_NCP / "resumo_ncp_k.json", encoding="utf-8") as f:
@@ -735,8 +735,8 @@ def fig_ncp_k() -> None:
     plt.close(fig)
 
 
-# Fig 15: comparativo NCP normalizado entre k-anonimato, l-diversidade e
-# t-proximidade, nos pontos representativos discutidos no texto
+# Fig 15. Comparativo do NCP normalizado entre k-anonimato, l-diversidade e
+# t-proximidade nos pontos discutidos no texto
 
 def fig_ncp_comparativo() -> None:
     with open(RESULTADOS_NCP / "resumo_ncp_k.json", encoding="utf-8") as f:

@@ -1,5 +1,5 @@
-# Junta alvos (alvos.py) com a base homogênea (filtragem_inicial.py) pelo
-# QI — se a classe é homogênea, o valor sensível é revelado com certeza.
+# Junta os alvos (alvos.py) com a base homogênea (filtragem_inicial.py) pelo
+# QI. Se a classe do alvo é homogênea, o valor sensível é revelado com certeza.
 from pathlib import Path
 import sys
 import json
@@ -47,9 +47,9 @@ CENARIOS = {
         "resultado_path": RESULTADO_HETEROGENEO_PATH,
         "resumo_path": RESUMO_HETEROGENEO_PATH,
         "alvos_por_atributo": True,
-        # Alvos deste cenário são sempre heterogêneos, então nunca aparecem
-        # na base homogênea (merge falharia p/ 100% deles) — só
-        # ataque_bem_sucedido importa aqui.
+        # Os alvos deste cenário são sempre heterogêneos e por isso nunca
+        # aparecem na base homogênea, então o merge falharia para todos eles.
+        # Aqui só interessa ataque_bem_sucedido.
         "incluir_detalhes": False,
     },
 }
@@ -72,7 +72,8 @@ def executar_ataque(df_homogeneo_atributo: pd.DataFrame, alvos: pd.DataFrame, se
     else:
         chaves_homogeneas = df_homogeneo_atributo[colunas_match].drop_duplicates()
         marcado = alvos.merge(chaves_homogeneas, on=colunas_match, how="left", indicator=True)
-        # "valores_no_grupo" fica só no CSV de alvos, não duplicada aqui.
+        # A coluna "valores_no_grupo" fica só no CSV de alvos, para não ficar
+        # duplicada aqui.
         resultado = alvos.drop(columns=["valores_no_grupo"], errors="ignore").copy()
         resultado["ataque_bem_sucedido"] = (marcado["_merge"] == "both").values
 

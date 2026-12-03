@@ -1,5 +1,5 @@
-# Funil de identificação por QI, dispersão temporal, confiança e
-# inconsistência de óbito — compartilhado por k_anonimato.py e afins.
+# Funil de identificação por QI, dispersão temporal, confiança e inconsistência
+# de óbito. É usado por k_anonimato.py e por outros módulos.
 
 import numpy as np
 import pandas as pd
@@ -61,8 +61,9 @@ def classificar_confianca(metricas_grupo: pd.DataFrame) -> pd.Series:
         metricas_grupo["score_dt_sin"],
         metricas_grupo["score_dt_notific"],
     )
-    # Penaliza só quando grupo grande E dispersão já fraca — não pune grupos
-    # grandes com datas concentradas, que são clinicamente plausíveis.
+    # Só penaliza quando o grupo é grande e a dispersão já é fraca. Grupos
+    # grandes com datas concentradas não são punidos porque são clinicamente
+    # plausíveis.
     penalidade = np.where(
         (metricas_grupo["tamanho_grupo"] >= TAM_PENALIDADE_LEVE) &
         (metricas_grupo["score_dt_sin"] <= 1),
@@ -70,8 +71,8 @@ def classificar_confianca(metricas_grupo: pd.DataFrame) -> pd.Series:
     )
     score_final = score_base - penalidade
 
-    # O tamanho do grupo só pesa via penalidade acima; sozinho, não rebaixa
-    # a confiança.
+    # O tamanho do grupo só pesa pela penalidade acima. Sozinho, ele não
+    # rebaixa a confiança.
     return pd.Series(
         np.select(
             [
@@ -115,7 +116,8 @@ def resumo_etapa(df: pd.DataFrame, nome_etapa: str, descricao: str, colunas: lis
 # Pipeline principal (reutilizável)
 
 def executar_pipeline(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
-    # Recebe o DataFrame (já normalizado e opcionalmente anonimizado) e devolve (df_enriquecido, resumos_funil).
+    # Recebe o DataFrame já normalizado (e anonimizado, se for o caso) e
+    # devolve (df_enriquecido, resumos_funil).
 
     colunas_funil = sorted({col for etapa in ETAPAS_FUNIL for col in etapa["colunas"]})
     df = normalizar_colunas(df, colunas_funil)
@@ -148,7 +150,8 @@ def executar_pipeline(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
         df[f"dispersao_{label}"] = df["grupo_id"].map(dispersao)
         df[f"score_{label}"]     = df["grupo_id"].map(score)
 
-    # Faixa descritiva da dispersão de DT_SIN (resumo de executar_estudo.py)
+    # Faixa descritiva da dispersão de DT_SIN, usada no resumo de
+    # executar_estudo.py.
     dispersao_sin = df.groupby("grupo_id")["dispersao_dt_sin"].first()
     faixa_sin = pd.Series(
         np.select(
@@ -161,12 +164,13 @@ def executar_pipeline(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
     )
     df["faixa_dispersao_dt_sin"] = df["grupo_id"].map(faixa_sin)
 
-    # Inconsistência de óbito: sintomas_apos_obito é por REGISTRO (sintomas
-    # iniciados depois da data do primeiro óbito do grupo -> não pode ser a
-    # pessoa que faleceu); conflito_obito_grupo é por GRUPO (óbito por SRAG e
-    # por outras causas juntos -> incompatíveis para uma única pessoa).
-    # A data de notificação não serve como critério: fichas da mesma pessoa
-    # podem ser notificadas depois do óbito.
+    # Inconsistência de óbito. sintomas_apos_obito é marcado por registro,
+    # quando os sintomas começaram depois da data do primeiro óbito do grupo, o
+    # que mostra que não pode ser a pessoa que faleceu. conflito_obito_grupo é
+    # marcado por grupo, quando aparecem óbito por SRAG e óbito por outras
+    # causas juntos, o que é incompatível com uma única pessoa. A data de
+    # notificação não serve como critério porque fichas da mesma pessoa podem
+    # ser notificadas depois do óbito.
     evolucao = df["EVOLUCAO"].astype(str).str.strip().str.lower()
     is_obito_srag   = evolucao.isin(["obito", "óbito", "2"])
     is_obito_outras = evolucao.isin(["obito por outras causas", "óbito por outras causas", "3"])
@@ -186,9 +190,9 @@ def executar_pipeline(df: pd.DataFrame) -> tuple[pd.DataFrame, list[dict]]:
     grupos_candidatos  = tamanho_por_grupo[tamanho_por_grupo > 1].index
     score_sin_grp    = df.groupby("grupo_id")["score_dt_sin"].first()
     score_notific_grp = df.groupby("grupo_id")["score_dt_notific"].first()
-    # Se QUALQUER registro prova ser pessoa diferente (sintomas_apos_obito) ou
-    # há conflito de causas, o grupo inteiro deixa de ser plausível como
-    # duplicata única.
+    # Se qualquer registro mostra que é outra pessoa (sintomas_apos_obito) ou
+    # se há conflito de causas, o grupo inteiro deixa de ser plausível como
+    # duplicata de uma pessoa só.
     inconsistencia_grupo = df.groupby("grupo_id")["inconsistente_obito"].any()
 
     metricas_grupo = pd.DataFrame({

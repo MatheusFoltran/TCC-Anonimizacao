@@ -1,7 +1,7 @@
-# Consolida DM e NCP, a partir dos resumos de dm_k/l/t.py e ncp_k/l/t.py,
-# nos 4 pontos de referencia comparados no relatorio: k-anonimato (k=2),
-# l-diversidade distinta (l=2), t-proximidade (t=0,2) e l-diversidade
-# entropia (l=2).
+# Junta DM e NCP, a partir dos resumos de dm_k/l/t.py e ncp_k/l/t.py, nos 4
+# pontos de referencia comparados no relatorio, que sao k-anonimato (k=2),
+# l-diversidade distinta (l=2), t-proximidade (t=0,2) e l-diversidade entropia
+# (l=2).
 from pathlib import Path
 import sys
 import json
@@ -33,7 +33,8 @@ def _carregar(path: Path) -> dict:
 
 
 def _valor_k(resumo_k: dict, metrica: str, k: int) -> float:
-    # dm_k/ncp_k nao sao por atributo sensivel (bloco QI puro).
+    # dm_k e ncp_k usam o bloco QI puro, entao nao sao separados por atributo
+    # sensivel.
     for item in resumo_k["depois"]["por_k"]:
         if item["k"] == k:
             return item[f"{metrica}_normalizado"]
@@ -85,16 +86,16 @@ def montar_tabela(metrica: str) -> pd.DataFrame:
         linha_t[atributo] = _valor_t(resumo_t, metrica, T_REFERENCIA, atributo)
     linhas.append(linha_t)
 
-    # Ordem de apresentacao do relatorio: k-anon < l-distinta < t-prox < l-entropia.
+    # Mesma ordem de apresentacao do relatorio, do menor para o maior custo.
     ordem = ["k-anonimato", "l-diversidade distinta", "t-proximidade", "l-diversidade entropia"]
     tabela = pd.DataFrame(linhas).set_index("criterio").loc[ordem].reset_index()
     return tabela
 
 
 def verificar_concordancia_ordem(tabela_dm: pd.DataFrame, tabela_ncp: pd.DataFrame) -> bool:
-    # As duas metricas devem concordar na ordem de custo de utilidade entre
-    # os 4 criterios, para os dois atributos sensiveis (Discussao dos
-    # Resultados do NCP, relatorio).
+    # As duas metricas precisam concordar na ordem de custo de utilidade entre
+    # os 4 criterios, nos dois atributos sensiveis (ver Discussao dos
+    # Resultados do NCP no relatorio).
     ok = True
     for atributo in SENSIVEL_COLUNAS:
         ordem_dm = tabela_dm[atributo].tolist()

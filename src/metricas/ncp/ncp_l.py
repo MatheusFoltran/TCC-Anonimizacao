@@ -1,8 +1,8 @@
-# NCP_l: custo fixo por registro (ncp_comum.py) + NCP_MAXIMO como
-# penalidade de supressão simulada, trocando o critério de conformidade
-# pra distintos/entropia do bloco QI+outro-atributo-sensível (Def. 4.6,
-# l-diversidade). |D| = total AVALIADO por atributo (exclui nulos), não a
-# base inteira.
+# NCP_l. Usa o custo fixo por registro de ncp_comum.py e NCP_MAXIMO como
+# penalidade de supressão simulada, mas o critério de conformidade passa a ser
+# distintos/entropia do bloco QI + outro atributo sensível (Def. 4.6,
+# l-diversidade). Aqui |D| é o total avaliado em cada atributo (sem nulos), e
+# não a base inteira.
 from pathlib import Path
 import sys
 import math

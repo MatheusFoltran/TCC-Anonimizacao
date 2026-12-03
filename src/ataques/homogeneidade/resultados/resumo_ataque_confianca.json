@@ -43,10 +43,10 @@
     ]
   },
   "ataque_inconsistencia_obito": {
-    "descricao": "Registros com inconsistencia de obito: o proprio registro ter sintomas iniciados depois da data do primeiro obito do seu grupo (sintomas_apos_obito, por registro — nao pode ser a pessoa que faleceu), ou o grupo ter causas de obito conflitantes (conflito_obito_grupo, por grupo). Sempre calculado sobre EVOLUCAO, independente do atributo sensivel avaliado.",
+    "descricao": "Registros com inconsistencia de obito: o proprio registro ter sintomas iniciados depois da data do primeiro obito do seu grupo (sintomas_apos_obito, por registro, pois nao pode ser a pessoa que faleceu), ou o grupo ter causas de obito conflitantes (conflito_obito_grupo, por grupo). Sempre calculado sobre EVOLUCAO, independente do atributo sensivel avaliado.",
     "criterios": {
-      "sintomas_apos_obito": "DT_SIN_PRI do registro > min(DT_EVOLUCA onde EVOLUCAO in {2,3} no grupo) — por registro",
-      "conflito_obito_grupo": "any(EVOLUCAO==2) AND any(EVOLUCAO==3) no mesmo grupo — por grupo, propagado a todos os registros do grupo",
+      "sintomas_apos_obito": "DT_SIN_PRI do registro > min(DT_EVOLUCA onde EVOLUCAO in {2,3} no grupo), por registro",
+      "conflito_obito_grupo": "any(EVOLUCAO==2) AND any(EVOLUCAO==3) no mesmo grupo, por grupo e propagado a todos os registros do grupo",
       "flag_final": "inconsistente_obito = sintomas_apos_obito OR conflito_obito_grupo"
     },
     "registros_vulneraveis": 96030,

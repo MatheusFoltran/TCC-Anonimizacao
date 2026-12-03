@@ -1,5 +1,6 @@
-# Alvos dos 2 cenários: Homogêneo (classes homogêneas) e Heterogêneo
-# (controle negativo). Amostragem aleatória, seed fixa.
+# Sorteia os alvos dos dois cenários. O cenário homogêneo usa classes
+# homogêneas e o heterogêneo serve de controle negativo. A amostragem é
+# aleatória, com seed fixa.
 from pathlib import Path
 import sys
 
@@ -27,15 +28,16 @@ else:
 
 
 def _juntar_valores_distintos(valores_do_grupo: pd.Series) -> str:
-    # Usado em transform(): uma string "valor1|valor2" com os valores
-    # distintos (ordenados) do atributo sensível dentro do grupo.
+    # Usado no transform(). Gera uma string no formato "valor1|valor2" com os
+    # valores distintos do atributo sensível no grupo, em ordem.
     distintos = {str(v) for v in valores_do_grupo.dropna().unique()}
     return "|".join(sorted(distintos))
 
 
 def gerar_alvos_homogeneo(df_homogeneo_atributo: pd.DataFrame, limite: int = 10, semente: int = RANDOM_SEED) -> pd.DataFrame:
-    # Amostra `limite` classes homogêneas com tamanho > 1: grupos de tamanho
-    # 1 são excluídos por serem trivialmente identificáveis sem o ataque.
+    # Sorteia `limite` classes homogêneas com mais de um registro. Grupos de
+    # tamanho 1 ficam de fora porque já são identificáveis sem precisar do
+    # ataque.
     validar_colunas(df_homogeneo_atributo)
     if "tamanho_grupo_qi" not in df_homogeneo_atributo.columns:
         raise ValueError("Coluna 'tamanho_grupo_qi' ausente. Use a base homogenea gerada por filtragem_inicial.py.")
@@ -49,14 +51,14 @@ def gerar_alvos_homogeneo(df_homogeneo_atributo: pd.DataFrame, limite: int = 10,
     amostra.insert(0, "alvo_id", amostra.index + 1)
     amostra.insert(1, "nome", [f"Alvo Homogeneo {i+1}" for i in range(len(amostra))])
 
-    # Não inclui tamanho_grupo_qi: reanexado via merge em busca.py; incluir
-    # aqui geraria colunas duplicadas (_x/_y).
+    # tamanho_grupo_qi não entra aqui porque é reanexado via merge em busca.py.
+    # Se entrasse, o merge geraria colunas duplicadas (_x/_y).
     return amostra[["alvo_id", "nome"] + QI_COLUNAS]
 
 
 def gerar_alvos_heterogeneo(df_base: pd.DataFrame, sensivel_col: str = "EVOLUCAO", limite: int = 10, semente: int = RANDOM_SEED) -> pd.DataFrame:
-    # Amostra `limite` grupos heterogêneos (mais de um valor distinto de
-    # sensivel_col) — controle negativo.
+    # Sorteia `limite` grupos heterogêneos, ou seja, com mais de um valor
+    # distinto de sensivel_col. Esse é o controle negativo.
     validar_colunas(df_base, sensivel_col)
     df_base = normalizar(df_base.copy())
     df_base["chave_qi"] = montar_chave_qi(df_base)

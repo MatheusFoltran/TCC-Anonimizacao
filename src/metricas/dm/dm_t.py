@@ -1,6 +1,6 @@
-# DM_k (dm_k.py) generalizado: troca "tamanho_bloco >= k" por
-# "emd_do_bloco <= t". |D| = total AVALIADO por atributo (exclui nulos),
-# nao a base inteira.
+# Versao do DM_k (dm_k.py) para t-proximidade, trocando "tamanho_bloco >= k"
+# por "emd_do_bloco <= t". Aqui |D| e o total avaliado em cada atributo (sem
+# nulos), e nao a base inteira.
 from pathlib import Path
 import sys
 

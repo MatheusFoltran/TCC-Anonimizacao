@@ -1,5 +1,6 @@
-# Projeta dados_filtro_pr.csv (saída de filtrar_dados.py) nas colunas
-# usadas pelo resto do projeto, gerando dados_filtro_base.csv.
+# Segunda etapa da filtragem. Pega o dados_filtro_pr.csv gerado por
+# filtrar_dados.py e mantém só as colunas usadas no resto do projeto, salvando
+# em dados_filtro_base.csv.
 from pathlib import Path
 
 import pandas as pd

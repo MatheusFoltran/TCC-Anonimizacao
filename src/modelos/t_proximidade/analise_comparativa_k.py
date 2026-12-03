@@ -1,5 +1,6 @@
-# k_max_satisfeito por bloco x t-proximidade: blocos maiores (k_max alto)
-# tendem a ter EMD menor, mas a violacao nao desaparece nem nos maiores.
+# Cruza o k_max_satisfeito de cada bloco com a t-proximidade. Blocos maiores
+# (k_max alto) costumam ter EMD menor, mas a violacao continua aparecendo mesmo
+# nos maiores.
 import sys
 from pathlib import Path
 import json
@@ -111,7 +112,7 @@ def main() -> None:
         tabela.insert(0, "atributo_sensivel", sensivel_col)
         tabelas.append(tabela)
 
-        print(f"Analise comparativa [{sensivel_col}] — EMD/violacao de t-proximidade por k_max_satisfeito:")
+        print(f"Analise comparativa [{sensivel_col}], EMD/violacao de t-proximidade por k_max_satisfeito:")
         print()
         print(tabela.drop(columns="atributo_sensivel").to_string(index=False))
         print()

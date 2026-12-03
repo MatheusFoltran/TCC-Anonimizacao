@@ -24,7 +24,9 @@ else:
 
 
 def filtrar_grupos_homogeneos(df: pd.DataFrame, sensivel_col: str = "EVOLUCAO") -> pd.DataFrame:
-    # Grupo QI puro (não o bloco multi-atributo da l-diversidade) homogêneo em sensivel_col: sem nulos, um único valor.
+    # Considera o grupo QI puro, e não o bloco multi-atributo da l-diversidade.
+    # O grupo é homogêneo quando não tem nulos em sensivel_col e todos os
+    # registros têm o mesmo valor.
     validar_colunas(df, sensivel_col)
     df = normalizar(df.copy())
     df["chave_qi"] = montar_chave_qi(df)
@@ -66,12 +68,12 @@ def _breakdown_por_k(df_homogeneo: pd.DataFrame, mask_tamanho_1: pd.Series, k: i
         "grupos_abaixo_k": {
             "registros": int(mask_pequeno.sum()),
             "grupos": int(df_homogeneo.loc[mask_pequeno, "chave_qi"].nunique()),
-            "descricao": f"Grupos com tamanho entre 2 e k-1 — nao satisfazem k={k}, suprimidos em sistemas reais",
+            "descricao": f"Grupos com tamanho entre 2 e k-1, que nao satisfazem k={k} e seriam suprimidos em sistemas reais",
         },
         "grupos_satisfazem_k": {
             "registros": int(mask_satisfaz.sum()),
             "grupos": int(df_homogeneo.loc[mask_satisfaz, "chave_qi"].nunique()),
-            "descricao": f"Grupos com tamanho >= k={k} — satisfazem k-anonimato e ainda tem {sensivel_col} homogenea (vulnerabilidade real do modelo)",
+            "descricao": f"Grupos com tamanho >= k={k}, que satisfazem k-anonimato e ainda tem {sensivel_col} homogenea (vulnerabilidade real do modelo)",
         },
     }
 
@@ -94,8 +96,8 @@ def montar_resumo_atributo(df_entrada: pd.DataFrame, df_homogeneo: pd.DataFrame,
         tam = df_homogeneo["tamanho_grupo_qi"].astype(str).str.strip()
         mask_tamanho_1 = tam == "1"
 
-        # Grupos de tamanho 1 não dependem de k; só grupos_abaixo_k e
-        # grupos_satisfazem_k variam com k.
+        # A contagem de grupos de tamanho 1 não depende de k. Só
+        # grupos_abaixo_k e grupos_satisfazem_k mudam com k.
         por_k = []
         for k in k_values:
             por_k.append(_breakdown_por_k(df_homogeneo, mask_tamanho_1, k, sensivel_col))
@@ -104,7 +106,7 @@ def montar_resumo_atributo(df_entrada: pd.DataFrame, df_homogeneo: pd.DataFrame,
             "grupos_tamanho_1": {
                 "registros": int(mask_tamanho_1.sum()),
                 "grupos": int(df_homogeneo.loc[mask_tamanho_1, "chave_qi"].nunique()),
-                "descricao": "Registros unicos — trivialmente identificaveis sem necessidade de ataque de homogeneidade",
+                "descricao": "Registros unicos, ja identificaveis sem necessidade de ataque de homogeneidade",
             },
             "por_k": por_k,
         }

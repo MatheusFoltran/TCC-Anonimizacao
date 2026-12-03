@@ -1,4 +1,4 @@
-# Mapeamento: Código IBGE (6 dígitos) -> Regional de Saúde (PR)
+# Mapeamento do código IBGE (6 dígitos) para a Regional de Saúde (PR)
 
 IBGE_TO_REGIONAL_PR = {
     "410010": "18° RS - Cornelio Procopio", # Abatia

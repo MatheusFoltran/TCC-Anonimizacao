@@ -51,12 +51,13 @@ def outro_atributo_sensivel(sensivel_alvo: str) -> str:
 
 
 def montar_chave_bloco(df: pd.DataFrame, sensivel_alvo: str) -> pd.Series:
-    # Bloco multi-atributo (l_diversidade/assimetria): QI + o outro sensível.
+    # Bloco multi-atributo usado na l-diversidade e na assimetria, formado pelo
+    # QI mais o outro atributo sensível.
     return montar_chave(df, QI_COLUNAS + [outro_atributo_sensivel(sensivel_alvo)])
 
 
 def razao_segura(numerador, denominador, casas: int = 4) -> float:
-    # 0.0 (em vez de ZeroDivisionError) quando denominador e' 0.
+    # Retorna 0.0 em vez de ZeroDivisionError quando o denominador é 0.
     if not denominador:
         return 0.0
     return round(numerador / denominador, casas)
@@ -67,7 +68,7 @@ def percentual(numerador, denominador, casas: int = 4) -> float:
 
 
 def round_seguro(valor, tamanho, casas: int = 4) -> float:
-    # 0.0 (em vez de NaN) quando a serie de origem de "valor" esta vazia.
+    # Retorna 0.0 em vez de NaN quando a série de origem de "valor" está vazia.
     if not tamanho:
         return 0.0
     return round(float(valor), casas)
@@ -82,7 +83,7 @@ def validar_colunas(df: pd.DataFrame, sensivel_col: str | None = None) -> None:
 
 
 def get_input_path() -> Path:
-    # candidatos.csv: entrada padrão gerada por k_anonimato.py.
+    # candidatos.csv é a entrada padrão, gerada por k_anonimato.py.
     return Path(__file__).resolve().parent.parent / "modelos" / "k_anonimato" / "resultados" / "candidatos.csv"
 
 

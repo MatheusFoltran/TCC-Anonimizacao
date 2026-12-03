@@ -1,6 +1,6 @@
 # Repete o sorteio de alvos dos dois cenários para cada semente de
-# SEMENTES_REPLICACAO e resume a taxa de sucesso (média, desvio padrão,
-# mínimo e máximo) por cenário e atributo sensível.
+# SEMENTES_REPLICACAO e calcula média, desvio padrão, mínimo e máximo da taxa
+# de sucesso por cenário e atributo sensível.
 from pathlib import Path
 import sys
 import json
@@ -46,8 +46,8 @@ def linha_replicacao(semente: int, cenario: str, sensivel_col: str, resultado: p
 
 
 def resumir(tabela: pd.DataFrame) -> list[dict]:
-    # Desvio padrão amostral (ddof=1), já que as sementes são uma amostra das
-    # possíveis escolhas de alvos.
+    # Desvio padrão amostral (ddof=1), porque as sementes são só uma amostra
+    # das escolhas de alvos possíveis.
     resumo = []
     for (cenario, sensivel_col), grupo in tabela.groupby(["cenario", "atributo_sensivel"], sort=False):
         taxas = grupo["taxa_sucesso"]

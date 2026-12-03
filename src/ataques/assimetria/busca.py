@@ -1,5 +1,6 @@
-# razao_risco = p_local/p_global do valor real do alvo; sucesso por
-# patamar de RAZOES_RISCO mesmo o bloco satisfazendo l-diversidade.
+# Calcula a razao_risco (p_local/p_global) do valor real de cada alvo e marca
+# sucesso em cada patamar de RAZOES_RISCO atingido, mesmo quando o bloco
+# satisfaz a l-diversidade.
 from pathlib import Path
 import sys
 import json
@@ -68,8 +69,9 @@ def montar_resumo_atributo(resultado_attr: pd.DataFrame, sensivel_col: str) -> d
         "p_local", "p_global", "razao_risco",
     ] + [_coluna_sucesso(r) for r in RAZOES_RISCO]
     detalhes = resultado_attr[[c for c in cols_detalhe if c in resultado_attr.columns]].copy()
-    # to_json/json.loads em vez de to_dict: converte escalares numpy (int64,
-    # float64, Int64 anulável) para tipos nativos que o json.dump aceita.
+    # Usa to_json seguido de json.loads em vez de to_dict porque assim os
+    # escalares do numpy (int64, float64, Int64 anulável) viram tipos nativos,
+    # que o json.dump consegue gravar.
     alvos_json = json.loads(detalhes.to_json(orient="records"))
 
     return {

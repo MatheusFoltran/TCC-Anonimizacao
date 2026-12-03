@@ -1,5 +1,6 @@
-# Generaliza/suprime, roda o funil de identificação e gera candidatos.csv
-# com nao_atinge_k{k} por K_VALUES — entrada padrão dos outros módulos.
+# Aplica a generalização/supressão, roda o funil de identificação e gera
+# candidatos.csv com uma coluna nao_atinge_k{k} para cada valor de K_VALUES.
+# Esse arquivo é a entrada padrão dos outros módulos.
 import sys
 from pathlib import Path
 
@@ -24,8 +25,9 @@ K_VALUES = [2, 3, 4, 5]
 
 
 def analise_qi_base(tamanhos: pd.Series) -> dict:
-    # Estatísticas do agrupamento por QI que independem de k (só o limiar de
-    # comparação muda). Recebe tamanhos (value_counts da chave por QI).
+    # Estatísticas do agrupamento por QI que não dependem de k, já que só o
+    # limiar de comparação muda. Recebe os tamanhos dos grupos (value_counts da
+    # chave por QI).
     if tamanhos.empty:
         maior_grupo = 0
     else:
@@ -39,8 +41,8 @@ def analise_qi_base(tamanhos: pd.Series) -> dict:
 
 
 def analise_k_anon(chave: pd.Series, tamanhos: pd.Series, k: int) -> dict:
-    # Estatísticas que dependem do valor de k (quantos grupos/registros não
-    # atingem o limiar).
+    # Estatísticas que dependem de k, ou seja, quantos grupos e registros não
+    # atingem o limiar.
     tamanhos_por_registro = chave.map(tamanhos)
     grupos_abaixo_k = int((tamanhos < k).sum())
     registros_abaixo_k = int((tamanhos_por_registro < k).sum())
@@ -55,9 +57,9 @@ def analise_k_anon(chave: pd.Series, tamanhos: pd.Series, k: int) -> dict:
 
 
 def marcar_nao_atinge_k(df: pd.DataFrame, chave: pd.Series, tamanhos: pd.Series, k_values: list[int]) -> tuple[pd.DataFrame, dict[int, dict]]:
-    # Generalização já aplicada. Adiciona uma coluna nao_atinge_k{k} por
-    # valor de k em k_values (True para registros em grupos < k, sem
-    # removê-los).
+    # Recebe o DataFrame com a generalização já aplicada e adiciona uma coluna
+    # nao_atinge_k{k} para cada valor em k_values. A coluna é True para
+    # registros em grupos menores que k, mas esses registros não são removidos.
     tamanhos_por_registro = chave.map(tamanhos)
 
     df = df.copy()
@@ -94,22 +96,22 @@ def main() -> None:
 
     df_base = aplicar_generalizacao_supressao(df_base, IBGE_TO_REGIONAL_PR)
 
-    # O funil (grupo_id, dispersão, confiança) independe de k; o k só entra na
-    # marcação nao_atinge_k{k} logo abaixo.
+    # O funil (grupo_id, dispersão, confiança) não depende de k. O k só é usado
+    # na marcação nao_atinge_k{k} logo abaixo.
     df_pipeline, resumos_funil = executar_pipeline(df_base.copy())
 
     # chave_etapa_3 é a chave por QI, já calculada dentro de executar_pipeline.
     chave_qi = df_pipeline["chave_etapa_3"]
     tamanhos_qi = chave_qi.value_counts(dropna=False)
 
-    # Uma coluna nao_atinge_k{k} para cada valor de K_VALUES, usadas pelos
-    # módulos seguintes (homogeneidade, l-diversidade).
+    # Uma coluna nao_atinge_k{k} para cada valor de K_VALUES, usada depois
+    # pelos módulos de homogeneidade e l-diversidade.
     df_pipeline, info_marcacao_por_k = marcar_nao_atinge_k(df_pipeline, chave_qi, tamanhos_qi, K_VALUES)
 
     candidatos = montar_candidatos(df_pipeline)
 
-    # Propaga id_grupo de volta para TODOS os registros via grupo_id.
-    # grupos de tamanho 1 ficam com id_grupo = NaN.
+    # Propaga o id_grupo de volta para todos os registros via grupo_id. Grupos
+    # de tamanho 1 ficam com id_grupo = NaN.
     grupo_para_id = (
         candidatos.drop_duplicates("grupo_id")
         .set_index("grupo_id")["id_grupo"]
@@ -117,7 +119,8 @@ def main() -> None:
     )
     df_pipeline["id_grupo"] = df_pipeline["grupo_id"].map(grupo_para_id).astype("Int64")
 
-    # Ordena: grupos multi-registro primeiro (por id_grupo), grupos de tamanho 1 ao final
+    # Ordena com os grupos de mais de um registro primeiro (por id_grupo) e os
+    # de tamanho 1 no final.
     if df_pipeline["id_grupo"].notna().any():
         max_id = int(df_pipeline["id_grupo"].dropna().max())
     else:
@@ -160,8 +163,8 @@ def main() -> None:
     print("  Saida candidatos:", candidatos_path)
     print("  Saida candidatos (xlsx):", candidatos_xlsx_path)
 
-    # Campos que independem de k (QI base, funil, distribuição de grupos) ficam
-    # no topo; "por_k" traz só o que varia com k.
+    # Os campos que não dependem de k (QI base, funil, distribuição dos grupos)
+    # ficam no topo, e "por_k" guarda só o que muda com k.
     resumo_final = {
         "arquivo_entrada": caminho_relativo(input_path),
         "total_registros": int(len(df_pipeline)),

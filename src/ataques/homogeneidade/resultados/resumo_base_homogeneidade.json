@@ -17,7 +17,7 @@
         "grupos_tamanho_1": {
           "registros": 7546,
           "grupos": 7546,
-          "descricao": "Registros unicos — trivialmente identificaveis sem necessidade de ataque de homogeneidade"
+          "descricao": "Registros unicos, ja identificaveis sem necessidade de ataque de homogeneidade"
         },
         "por_k": [
           {
@@ -25,12 +25,12 @@
             "grupos_abaixo_k": {
               "registros": 0,
               "grupos": 0,
-              "descricao": "Grupos com tamanho entre 2 e k-1 — nao satisfazem k=2, suprimidos em sistemas reais"
+              "descricao": "Grupos com tamanho entre 2 e k-1, que nao satisfazem k=2 e seriam suprimidos em sistemas reais"
             },
             "grupos_satisfazem_k": {
               "registros": 9414,
               "grupos": 2486,
-              "descricao": "Grupos com tamanho >= k=2 — satisfazem k-anonimato e ainda tem EVOLUCAO homogenea (vulnerabilidade real do modelo)"
+              "descricao": "Grupos com tamanho >= k=2, que satisfazem k-anonimato e ainda tem EVOLUCAO homogenea (vulnerabilidade real do modelo)"
             }
           },
           {
@@ -38,12 +38,12 @@
             "grupos_abaixo_k": {
               "registros": 2590,
               "grupos": 1295,
-              "descricao": "Grupos com tamanho entre 2 e k-1 — nao satisfazem k=3, suprimidos em sistemas reais"
+              "descricao": "Grupos com tamanho entre 2 e k-1, que nao satisfazem k=3 e seriam suprimidos em sistemas reais"
             },
             "grupos_satisfazem_k": {
               "registros": 6824,
               "grupos": 1191,
-              "descricao": "Grupos com tamanho >= k=3 — satisfazem k-anonimato e ainda tem EVOLUCAO homogenea (vulnerabilidade real do modelo)"
+              "descricao": "Grupos com tamanho >= k=3, que satisfazem k-anonimato e ainda tem EVOLUCAO homogenea (vulnerabilidade real do modelo)"
             }
           },
           {
@@ -51,12 +51,12 @@
             "grupos_abaixo_k": {
               "registros": 4111,
               "grupos": 1802,
-              "descricao": "Grupos com tamanho entre 2 e k-1 — nao satisfazem k=4, suprimidos em sistemas reais"
+              "descricao": "Grupos com tamanho entre 2 e k-1, que nao satisfazem k=4 e seriam suprimidos em sistemas reais"
             },
             "grupos_satisfazem_k": {
               "registros": 5303,
               "grupos": 684,
-              "descricao": "Grupos com tamanho >= k=4 — satisfazem k-anonimato e ainda tem EVOLUCAO homogenea (vulnerabilidade real do modelo)"
+              "descricao": "Grupos com tamanho >= k=4, que satisfazem k-anonimato e ainda tem EVOLUCAO homogenea (vulnerabilidade real do modelo)"
             }
           },
           {
@@ -64,12 +64,12 @@
             "grupos_abaixo_k": {
               "registros": 5091,
               "grupos": 2047,
-              "descricao": "Grupos com tamanho entre 2 e k-1 — nao satisfazem k=5, suprimidos em sistemas reais"
+              "descricao": "Grupos com tamanho entre 2 e k-1, que nao satisfazem k=5 e seriam suprimidos em sistemas reais"
             },
             "grupos_satisfazem_k": {
               "registros": 4323,
               "grupos": 439,
-              "descricao": "Grupos com tamanho >= k=5 — satisfazem k-anonimato e ainda tem EVOLUCAO homogenea (vulnerabilidade real do modelo)"
+              "descricao": "Grupos com tamanho >= k=5, que satisfazem k-anonimato e ainda tem EVOLUCAO homogenea (vulnerabilidade real do modelo)"
             }
           }
         ]
@@ -96,7 +96,7 @@
         "grupos_tamanho_1": {
           "registros": 8119,
           "grupos": 8119,
-          "descricao": "Registros unicos — trivialmente identificaveis sem necessidade de ataque de homogeneidade"
+          "descricao": "Registros unicos, ja identificaveis sem necessidade de ataque de homogeneidade"
         },
         "por_k": [
           {
@@ -104,12 +104,12 @@
             "grupos_abaixo_k": {
               "registros": 0,
               "grupos": 0,
-              "descricao": "Grupos com tamanho entre 2 e k-1 — nao satisfazem k=2, suprimidos em sistemas reais"
+              "descricao": "Grupos com tamanho entre 2 e k-1, que nao satisfazem k=2 e seriam suprimidos em sistemas reais"
             },
             "grupos_satisfazem_k": {
               "registros": 12524,
               "grupos": 3305,
-              "descricao": "Grupos com tamanho >= k=2 — satisfazem k-anonimato e ainda tem CLASSI_FIN homogenea (vulnerabilidade real do modelo)"
+              "descricao": "Grupos com tamanho >= k=2, que satisfazem k-anonimato e ainda tem CLASSI_FIN homogenea (vulnerabilidade real do modelo)"
             }
           },
           {
@@ -117,12 +117,12 @@
             "grupos_abaixo_k": {
               "registros": 3240,
               "grupos": 1620,
-              "descricao": "Grupos com tamanho entre 2 e k-1 — nao satisfazem k=3, suprimidos em sistemas reais"
+              "descricao": "Grupos com tamanho entre 2 e k-1, que nao satisfazem k=3 e seriam suprimidos em sistemas reais"
             },
             "grupos_satisfazem_k": {
               "registros": 9284,
               "grupos": 1685,
-              "descricao": "Grupos com tamanho >= k=3 — satisfazem k-anonimato e ainda tem CLASSI_FIN homogenea (vulnerabilidade real do modelo)"
+              "descricao": "Grupos com tamanho >= k=3, que satisfazem k-anonimato e ainda tem CLASSI_FIN homogenea (vulnerabilidade real do modelo)"
             }
           },
           {
@@ -130,12 +130,12 @@
             "grupos_abaixo_k": {
               "registros": 5190,
               "grupos": 2270,
-              "descricao": "Grupos com tamanho entre 2 e k-1 — nao satisfazem k=4, suprimidos em sistemas reais"
+              "descricao": "Grupos com tamanho entre 2 e k-1, que nao satisfazem k=4 e seriam suprimidos em sistemas reais"
             },
             "grupos_satisfazem_k": {
               "registros": 7334,
               "grupos": 1035,
-              "descricao": "Grupos com tamanho >= k=4 — satisfazem k-anonimato e ainda tem CLASSI_FIN homogenea (vulnerabilidade real do modelo)"
+              "descricao": "Grupos com tamanho >= k=4, que satisfazem k-anonimato e ainda tem CLASSI_FIN homogenea (vulnerabilidade real do modelo)"
             }
           },
           {
@@ -143,12 +143,12 @@
             "grupos_abaixo_k": {
               "registros": 6466,
               "grupos": 2589,
-              "descricao": "Grupos com tamanho entre 2 e k-1 — nao satisfazem k=5, suprimidos em sistemas reais"
+              "descricao": "Grupos com tamanho entre 2 e k-1, que nao satisfazem k=5 e seriam suprimidos em sistemas reais"
             },
             "grupos_satisfazem_k": {
               "registros": 6058,
               "grupos": 716,
-              "descricao": "Grupos com tamanho >= k=5 — satisfazem k-anonimato e ainda tem CLASSI_FIN homogenea (vulnerabilidade real do modelo)"
+              "descricao": "Grupos com tamanho >= k=5, que satisfazem k-anonimato e ainda tem CLASSI_FIN homogenea (vulnerabilidade real do modelo)"
             }
           }
         ]

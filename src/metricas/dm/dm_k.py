@@ -1,6 +1,7 @@
-# Discernibility Metric (Bayardo & Agrawal, 2005): C_DM = sum|E|^2 (blocos
-# QI puro >= k) + sum|D||E| (blocos < k, supressao simulada). Compara
-# "antes" (QI bruto) x "depois" (generalizacao de k_anonimato.py).
+# Discernibility Metric (Bayardo & Agrawal, 2005). C_DM = sum|E|^2 para os
+# blocos QI puro com tamanho >= k, mais sum|D||E| para os blocos < k, que
+# simulam a supressao. Compara o QI bruto (antes) com a generalizacao de
+# k_anonimato.py (depois).
 from pathlib import Path
 import sys
 
@@ -32,7 +33,8 @@ def montar_tamanhos_registro(df: pd.DataFrame) -> tuple[pd.Series, int]:
 
 
 def calcular_dm(tamanho_por_registro: pd.Series, k: int) -> dict:
-    # dm_minimo=|D|*k (bloco exato k); dm_maximo=|D|^2 (tudo suprimido).
+    # dm_minimo = |D|*k (todos os blocos com exatamente k) e dm_maximo = |D|^2
+    # (tudo suprimido).
     total = int(len(tamanho_por_registro))
     penalidade = tamanho_por_registro.where(tamanho_por_registro >= k, total)
     dm = int(penalidade.sum())

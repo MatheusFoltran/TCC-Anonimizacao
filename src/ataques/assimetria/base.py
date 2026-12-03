@@ -1,5 +1,7 @@
-# Compara distribuição LOCAL x GLOBAL de blocos já l-diversos (L_MINIMO) —
-# pega desbalanceamento que a l-diversidade não pega (ex.: 50/50 vs 99/1).
+# Compara a distribuição local de cada bloco l-diverso (com pelo menos L_MINIMO
+# valores distintos) com a distribuição global. A ideia é achar
+# desbalanceamentos que a l-diversidade não detecta. Um bloco com divisão 99/1
+# é tão 2-diverso quanto um 50/50, por exemplo.
 from pathlib import Path
 import sys
 import json
@@ -26,9 +28,10 @@ else:
 
 
 def montar_base_atributo(df: pd.DataFrame, sensivel_col: str) -> pd.DataFrame:
-    # Uma linha por (bloco, valor presente no bloco), só para blocos com
-    # distintos >= L_MINIMO. p_local/p_global/razao_risco medem o quanto a
-    # distribuição do bloco diverge da distribuição global para esse valor.
+    # Gera uma linha para cada par (bloco, valor presente no bloco),
+    # considerando só blocos com distintos >= L_MINIMO. As colunas p_local,
+    # p_global e razao_risco medem o quanto a distribuição do bloco se afasta
+    # da global para aquele valor.
     validar_colunas(df, sensivel_col)
     df = normalizar(df.copy())
     df = df[df[sensivel_col].notna()].copy()
@@ -66,10 +69,12 @@ def montar_resumo_atributo(base_atributo: pd.DataFrame, total_registros_entrada:
     total_blocos = int(base_atributo["chave_bloco"].nunique())
     razao = base_atributo["razao_risco"]
 
-    # Percentual de registros (não de linhas bloco-valor) cujo próprio valor
-    # sensível tem razao_risco >= cada patamar de RAZOES_RISCO. Cada linha é
-    # ponderada por contagem_local, o que aplica o critério de sucesso de
-    # busca.py a todos os blocos l-diversos, e não só aos alvos sorteados.
+    # Percentual de registros cujo próprio valor sensível tem razao_risco maior
+    # ou igual a cada patamar de RAZOES_RISCO. A conta é feita sobre registros
+    # e não sobre linhas bloco-valor, por isso cada linha é ponderada por
+    # contagem_local. Na prática é o mesmo critério de sucesso de busca.py, só
+    # que aplicado a todos os blocos l-diversos em vez de apenas aos alvos
+    # sorteados.
     total_registros_avaliados = int(base_atributo["contagem_local"].sum())
     por_razao = []
     for r in RAZOES_RISCO:
@@ -113,7 +118,7 @@ def main() -> None:
         resumo_por_atributo.append(resumo_atributo)
 
         print(
-            f"[{sensivel_col}] {resumo_atributo['total_blocos_l_diversos']} blocos l-diversos (l>={L_MINIMO}) — "
+            f"[{sensivel_col}] {resumo_atributo['total_blocos_l_diversos']} blocos l-diversos (l>={L_MINIMO}), "
             f"razao_risco media {resumo_atributo['razao_risco_media']} | p90 {resumo_atributo['razao_risco_p90']} | max {resumo_atributo['razao_risco_max']}"
         )
 

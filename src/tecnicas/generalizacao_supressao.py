@@ -1,5 +1,5 @@
-# Supressão de NU_NOTIFIC; generalização de DT_NASC (ano) e municípios
-# para regional de saúde (ou UF, fora do Paraná).
+# Suprime NU_NOTIFIC e generaliza DT_NASC para o ano e os municípios para a
+# regional de saúde (ou para a UF, quando são de fora do Paraná).
 import sys
 from pathlib import Path
 
@@ -42,8 +42,8 @@ def mapear_municipio_regional(codigo: str, mapa_pr: dict) -> str:
 def aplicar_generalizacao_supressao(df: pd.DataFrame, mapa_pr: dict) -> pd.DataFrame:
     df_mod = df.copy()
 
-    # 1. Supressão de atributo: NU_NOTIFIC vira um marcador fixo. O agrupamento
-    # só usa count (que ignora NAs), então qualquer valor preenchido serve.
+    # 1. Supressão de atributo. NU_NOTIFIC vira um marcador fixo. O agrupamento
+    # só usa count, que ignora NAs, então qualquer valor preenchido serve.
     if "NU_NOTIFIC" in df_mod.columns:
         df_mod["NU_NOTIFIC"] = "SUPRIMIDO"
     

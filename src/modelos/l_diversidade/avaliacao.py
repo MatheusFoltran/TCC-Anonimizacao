@@ -1,5 +1,6 @@
-# l-diversidade distinta (distintos>=l) e entropia (mais restritiva:
-# -sum(p_s*log(p_s))>=log(l)). Blocos multi-atributo, ver definicoes.py.
+# l-diversidade distinta (distintos >= l) e por entropia, que é mais restritiva
+# (-sum(p_s*log(p_s)) >= log(l)). Os blocos são multi-atributo, ver
+# definicoes.py.
 from pathlib import Path
 import sys
 import json
@@ -25,8 +26,9 @@ else:
 
 
 def avaliar_l(stats_bloco: pd.DataFrame, l: int) -> dict:
-    # l só entra aqui, como corte sobre distintos/entropia já calculados em
-    # calcular_estatisticas_bloco — dá pra varrer L_VALUES sem recalcular.
+    # O l só é usado aqui, como corte sobre os distintos e a entropia já
+    # calculados em calcular_estatisticas_bloco. Assim dá para testar todos os
+    # L_VALUES sem recalcular nada.
     grupos_total = int(len(stats_bloco))
     registros_total = int(stats_bloco["tamanho_bloco"].sum())
 
@@ -85,7 +87,7 @@ def main() -> None:
         resumo_atributo = montar_resumo_atributo(stats_bloco, len(df_entrada), sensivel_col)
         resumo_por_atributo.append(resumo_atributo)
 
-        print(f"[{sensivel_col}] l-diversidade — {len(stats_bloco)} blocos avaliados.")
+        print(f"[{sensivel_col}] l-diversidade, {len(stats_bloco)} blocos avaliados.")
         for item in resumo_atributo["por_l"]:
             print(
                 f"  l={item['l']}: distinta {item['distinta']['percentual_registros_abaixo_l']}% abaixo | "

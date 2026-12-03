@@ -1,5 +1,6 @@
-# Bloco QI é a mesma partição pros dois atributos (diferente da
-# l-diversidade) — combinação direta por registro (exclui nulos).
+# Aqui o bloco QI é a mesma partição para os dois atributos, diferente da
+# l-diversidade, então a combinação por registro é direta. Registros com nulo
+# ficam de fora.
 from pathlib import Path
 import sys
 import json
@@ -34,8 +35,8 @@ def avaliar_combinado(populacao: pd.DataFrame, t: float) -> dict:
     protegido_evo = populacao["emd_evolucao"] <= t
     protegido_cf = populacao["emd_classi_fin"] <= t
 
-    # As 4 combinações possíveis de protegido/vulnerável nos dois atributos
-    # (cada registro cai em exatamente uma).
+    # As 4 combinações possíveis de protegido/vulnerável nos dois atributos.
+    # Cada registro cai em exatamente uma.
     protegido_ambos = protegido_evo & protegido_cf
     vulneravel_so_evolucao = (~protegido_evo) & protegido_cf
     vulneravel_so_classi_fin = protegido_evo & (~protegido_cf)

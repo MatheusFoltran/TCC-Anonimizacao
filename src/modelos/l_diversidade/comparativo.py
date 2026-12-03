@@ -1,5 +1,6 @@
-# EVOLUCAO e CLASSI_FIN usam blocos diferentes, então só dá pra combinar
-# "protegido nos dois" por REGISTRO, não por bloco (exclui nulos).
+# EVOLUCAO e CLASSI_FIN usam blocos diferentes, por isso "protegido nos dois"
+# só pode ser combinado por registro, e não por bloco. Registros com nulo ficam
+# de fora.
 from pathlib import Path
 import sys
 import json
@@ -46,8 +47,8 @@ def avaliar_combinado(populacao: pd.DataFrame, metodo: str, l: int) -> dict:
         protegido_evo = populacao["entropia_evolucao"] >= limiar
         protegido_cf = populacao["entropia_classi_fin"] >= limiar
 
-    # As 4 combinações possíveis de protegido/vulnerável nos dois atributos
-    # (cada registro cai em exatamente uma).
+    # As 4 combinações possíveis de protegido/vulnerável nos dois atributos.
+    # Cada registro cai em exatamente uma.
     protegido_ambos = protegido_evo & protegido_cf
     vulneravel_so_evolucao = (~protegido_evo) & protegido_cf
     vulneravel_so_classi_fin = protegido_evo & (~protegido_cf)

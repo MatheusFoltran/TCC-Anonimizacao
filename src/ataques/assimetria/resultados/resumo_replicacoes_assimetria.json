@@ -45,31 +45,31 @@
       "taxa_sucesso_por_razao": [
         {
           "razao_minima": 2.0,
-          "media": 29.0,
-          "desvio_padrao": 25.24,
+          "media": 26.0,
+          "desvio_padrao": 15.89,
           "minimo": 0.0,
-          "maximo": 80.0
+          "maximo": 60.0
         },
         {
           "razao_minima": 5.0,
-          "media": 10.67,
-          "desvio_padrao": 13.88,
+          "media": 9.67,
+          "desvio_padrao": 7.65,
           "minimo": 0.0,
-          "maximo": 50.0
+          "maximo": 30.0
         },
         {
           "razao_minima": 10.0,
-          "media": 9.0,
-          "desvio_padrao": 11.55,
+          "media": 8.67,
+          "desvio_padrao": 7.76,
           "minimo": 0.0,
-          "maximo": 40.0
+          "maximo": 30.0
         }
       ],
       "razao_risco_media": {
-        "media": 3.18,
-        "desvio_padrao": 2.82,
-        "minimo": 0.74,
-        "maximo": 10.94
+        "media": 3.12,
+        "desvio_padrao": 2.04,
+        "minimo": 0.89,
+        "maximo": 9.42
       }
     },
     {
@@ -79,31 +79,31 @@
       "taxa_sucesso_por_razao": [
         {
           "razao_minima": 2.0,
-          "media": 18.0,
-          "desvio_padrao": 16.27,
+          "media": 17.33,
+          "desvio_padrao": 13.11,
           "minimo": 0.0,
-          "maximo": 60.0
+          "maximo": 50.0
         },
         {
           "razao_minima": 5.0,
-          "media": 5.67,
-          "desvio_padrao": 10.4,
+          "media": 3.67,
+          "desvio_padrao": 6.15,
           "minimo": 0.0,
-          "maximo": 40.0
+          "maximo": 20.0
         },
         {
           "razao_minima": 10.0,
-          "media": 5.0,
-          "desvio_padrao": 9.74,
+          "media": 3.33,
+          "desvio_padrao": 6.06,
           "minimo": 0.0,
-          "maximo": 40.0
+          "maximo": 20.0
         }
       ],
       "razao_risco_media": {
-        "media": 2.83,
-        "desvio_padrao": 4.17,
-        "minimo": 0.77,
-        "maximo": 23.07
+        "media": 2.78,
+        "desvio_padrao": 4.37,
+        "minimo": 0.96,
+        "maximo": 24.0
       }
     }
   ]
